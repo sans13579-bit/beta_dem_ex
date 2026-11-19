@@ -1,0 +1,219 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище catalogModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="orders">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="zakaz_number" Type="int" />
+          <Property Name="zakaz_art" Type="nvarchar" MaxLength="50" />
+          <Property Name="zakaz_date" Type="nvarchar" MaxLength="50" />
+          <Property Name="delivery_date" Type="date" />
+          <Property Name="address_delivery" Type="nvarchar" MaxLength="50" />
+          <Property Name="fio" Type="nvarchar" MaxLength="50" />
+          <Property Name="code" Type="int" />
+          <Property Name="status" Type="nvarchar" MaxLength="50" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PVZ">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="Index" Type="int" Nullable="false" />
+          <Property Name="City" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Street" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="number_home" Type="tinyint" />
+          <Property Name="order_id" Type="int" Nullable="false" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Tovar">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="tovar_art" Type="nvarchar" MaxLength="50" />
+          <Property Name="tovar_name" Type="nvarchar" MaxLength="50" />
+          <Property Name="ed_izmer" Type="nvarchar" MaxLength="50" />
+          <Property Name="price" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="postavchik" Type="nvarchar" MaxLength="50" />
+          <Property Name="proizvod" Type="nvarchar" MaxLength="50" />
+          <Property Name="tovar_category" Type="nvarchar" MaxLength="50" />
+          <Property Name="tover_discount" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="koll_na_sclade" Type="int" />
+          <Property Name="tovar_description" Type="nvarchar" MaxLength="100" />
+          <Property Name="photo" Type="nvarchar" MaxLength="500" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="user_role" Type="nvarchar" MaxLength="50" />
+          <Property Name="fio" Type="nvarchar" MaxLength="50" />
+          <Property Name="login" Type="nvarchar" MaxLength="50" />
+          <Property Name="password" Type="nvarchar" MaxLength="50" />
+          <Property Name="role" Type="nvarchar" MaxLength="50" />
+          <Property Name="role_id" Type="int" />
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="Хранилище catalogModelContainer">
+          <EntitySet Name="orders" EntityType="Self.orders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PVZ" EntityType="Self.PVZ" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tovar" EntityType="Self.Tovar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="catalogModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="orders">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="zakaz_number" Type="Int32" />
+          <Property Name="zakaz_art" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="zakaz_date" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="delivery_date" Type="DateTime" Precision="0" />
+          <Property Name="address_delivery" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="fio" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="code" Type="Int32" />
+          <Property Name="status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+        </EntityType>
+        <EntityType Name="PVZ">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="Index" Type="Int32" Nullable="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Street" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="number_home" Type="Byte" />
+          <Property Name="order_id" Type="Int32" Nullable="false" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+        </EntityType>
+        <EntityType Name="Tovar">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="tovar_art" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="tovar_name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ed_izmer" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="price" Type="Decimal" />
+          <Property Name="postavchik" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="proizvod" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="tovar_category" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="tover_discount" Type="Decimal" />
+          <Property Name="koll_na_sclade" Type="Int32" />
+          <Property Name="tovar_description" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="photo" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="user_role" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="fio" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="role" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="role_id" Type="Int32" />
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+        </EntityType>
+        <EntityContainer Name="catalogEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="orders" EntityType="Self.orders" />
+          <EntitySet Name="PVZ" EntityType="Self.PVZ" />
+          <EntitySet Name="Tovar" EntityType="Self.Tovar" />
+          <EntitySet Name="users" EntityType="Self.users" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище catalogModelContainer" CdmEntityContainer="catalogEntities">
+          <EntitySetMapping Name="orders">
+            <EntityTypeMapping TypeName="catalogModel.orders">
+              <MappingFragment StoreEntitySet="orders">
+                <ScalarProperty Name="zakaz_number" ColumnName="zakaz_number" />
+                <ScalarProperty Name="zakaz_art" ColumnName="zakaz_art" />
+                <ScalarProperty Name="zakaz_date" ColumnName="zakaz_date" />
+                <ScalarProperty Name="delivery_date" ColumnName="delivery_date" />
+                <ScalarProperty Name="address_delivery" ColumnName="address_delivery" />
+                <ScalarProperty Name="fio" ColumnName="fio" />
+                <ScalarProperty Name="code" ColumnName="code" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PVZ">
+            <EntityTypeMapping TypeName="catalogModel.PVZ">
+              <MappingFragment StoreEntitySet="PVZ">
+                <ScalarProperty Name="Index" ColumnName="Index" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Street" ColumnName="Street" />
+                <ScalarProperty Name="number_home" ColumnName="number_home" />
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tovar">
+            <EntityTypeMapping TypeName="catalogModel.Tovar">
+              <MappingFragment StoreEntitySet="Tovar">
+                <ScalarProperty Name="tovar_art" ColumnName="tovar_art" />
+                <ScalarProperty Name="tovar_name" ColumnName="tovar_name" />
+                <ScalarProperty Name="ed_izmer" ColumnName="ed_izmer" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="postavchik" ColumnName="postavchik" />
+                <ScalarProperty Name="proizvod" ColumnName="proizvod" />
+                <ScalarProperty Name="tovar_category" ColumnName="tovar_category" />
+                <ScalarProperty Name="tover_discount" ColumnName="tover_discount" />
+                <ScalarProperty Name="koll_na_sclade" ColumnName="koll_na_sclade" />
+                <ScalarProperty Name="tovar_description" ColumnName="tovar_description" />
+                <ScalarProperty Name="photo" ColumnName="photo" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="catalogModel.users">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="user_role" ColumnName="user_role" />
+                <ScalarProperty Name="fio" ColumnName="fio" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="role" ColumnName="role" />
+                <ScalarProperty Name="role_id" ColumnName="role_id" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
