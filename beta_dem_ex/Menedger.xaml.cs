@@ -34,9 +34,17 @@ namespace beta_dem_ex
         private void Search_Click(object sender, RoutedEventArgs e)
         {
             var query = db.Tovar.AsQueryable();
-            string src = search.Text.Trim().ToLower();
-            query = query.Where(x => x.tovar_name.ToLower().Contains(search.Text) || x.tovar_art.ToLower().Contains(search.Text));
+            string searchText = search.Text.Trim().ToLower();
+            if (!string.IsNullOrEmpty(searchText))
+            { query = query.Where(x => x.tovar_name.ToLower().Contains(searchText) || x.tovar_art.ToLower().Contains(searchText)); }
             gridwin.ItemsSource = query.ToList();
+
+        }
+
+        private void Orders_Click(object sender, RoutedEventArgs e)
+        {
+            new OrdersWindow().ShowDialog();
+
         }
     }
 }

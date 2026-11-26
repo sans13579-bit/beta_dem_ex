@@ -43,8 +43,7 @@ namespace beta_dem_ex
                 tovar.tovar_description = desc.Text;
                 db.Tovar.Add(tovar);
                 db.SaveChanges();
-                AdminWindow adminWin = new AdminWindow();
-                adminWin.Show();
+                this.DialogResult = true;
                 this.Close();
             }
             catch { }

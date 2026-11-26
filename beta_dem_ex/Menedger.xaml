@@ -19,6 +19,6 @@ Icon="/images/Icon.ico" Cursor="">
 
         <TextBox x:Name="search" HorizontalAlignment="Left" Margin="565,127,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="183" materialDesign:HintAssist.Hint="Поиск" Style="{StaticResource MaterialDesignOutlinedTextBox}" Height="51" FontFamily="Times New Roman"/>
         <Button Content="Найти" x:Name="Search" HorizontalAlignment="Left" Margin="565,183,0,0" VerticalAlignment="Top" Click="Search_Click" Background="MediumSpringGreen" FontFamily="Times New Roman"/>
-
+        <Button Content="Заказы" HorizontalAlignment="Right" Margin="0,423,892,0" VerticalAlignment="Top" Click="Orders_Click" Background="#00FA9A" FontFamily="Times New Roman" Width="100" Height="30"/>
     </Grid>
 </Window>

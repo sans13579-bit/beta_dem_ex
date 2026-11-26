@@ -1,0 +1,12 @@
+﻿<Window x:Class="beta_dem_ex.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Заказы" Height="500" Width="900" Icon="/images/Icon.ico">
+    <Grid>
+        <Grid Height="80" VerticalAlignment="Top" Background="#7FFF00">
+            <Label Content="Список заказов" HorizontalAlignment="Left" Margin="100,0,0,0" VerticalAlignment="Center" FontSize="24" FontFamily="Times New Roman"/>
+            <Image HorizontalAlignment="Left" Height="70" Margin="20,0,0,0" VerticalAlignment="Center" Width="70" Source="/images/Icon.png"/>
+        </Grid>
+        <DataGrid x:Name="gridOrders" Margin="10,90,10,10" IsReadOnly="True" FontFamily="Times New Roman" AutoGenerateColumns="True"/>
+    </Grid>
+</Window>

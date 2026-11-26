@@ -37,10 +37,16 @@ namespace beta_dem_ex
                     return;
                 }
                 if (user.role_id == 1)
-                { new AdminWindow().Show(); }
-                if(user.role_id == 2)
-                { new Menedger().Show(); }
-                
+                {
+                    new AdminWindow().Show();
+                    this.Close();
+                }
+                if (user.role_id == 2)
+                {
+                    new Menedger().Show();
+                    this.Close(); 
+                }
+
             }
             catch(Exception ex) { MessageBox.Show("Ошибка: " + ex.Message); }
         }

@@ -31,5 +31,7 @@ namespace beta_dem_ex
 
             gridwin.ItemsSource = db.Tovar.ToList();
         }
+
+    
     }
 }
